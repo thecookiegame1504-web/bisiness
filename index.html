@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Карты Запросы Бизнеса - HR: Высшая Лига</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-business: #f8fafc;
+            --text-dark: #1e293b;
+            --gold: #b45309;
+            --danger: #be123c;
+            --success: #15803d;
+            --card-width: 280px;
+            --card-height: 420px;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .card {
+            width: var(--card-width);
+            height: var(--card-height);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-business);
+            border: 2px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            color: var(--text-dark);
+        }
+
+        /* Метка сложности (Ромб) */
+        .difficulty-rhombus {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 45px;
+            height: 45px;
+            background: var(--text-dark);
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .difficulty-value {
+            transform: rotate(-45deg);
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .card-header {
+            padding: 20px 20px 10px 70px;
+            background: #e2e8f0;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        .category-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #64748b;
+        }
+
+        .task-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 5px 0 0;
+            text-transform: uppercase;
+        }
+
+        /* Описание задачи */
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .task-description {
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        /* Блок Результатов */
+        .results-box {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+
+        .res-label { font-weight: 600; }
+        .res-win { color: var(--success); font-weight: 700; }
+        .res-loss { color: var(--danger); font-weight: 700; }
+
+        /* Футер карты */
+        .card-footer {
+            padding: 15px;
+            background: #f1f5f9;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        /* Рубашка "Запросы бизнеса" */
+        .card.back-business {
+            background: #334155;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border: 4px double #94a3b8;
+        }
+
+        .back-content {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 80%;
+        }
+
+        .back-content h2 {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            margin: 10px 0;
+        }
+
+        .stamp {
+            border: 3px solid var(--danger);
+            color: var(--danger);
+            padding: 5px 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            transform: rotate(-15deg);
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="difficulty-rhombus">
+            <span class="difficulty-value">8</span>
+        </div>
+        <div class="card-header">
+            <span class="category-label">Текучка / Подбор</span>
+            <h3 class="task-title">Закрыть вакансию IT-лида</h3>
+        </div>
+        <div class="card-body">
+            <p class="task-description">Бизнес требует найти эксперта вчера. Стандартные каналы не работают, сроки горят.</p>
+            <div class="results-box">
+                <div class="result-item">
+                    <span class="res-label">Успех:</span>
+                    <span class="res-win">+3 Репутации, +1 Бюджет</span>
+                </div>
+                <div class="result-item">
+                    <span class="res-label">Провал:</span>
+                    <span class="res-loss">-2 Репутации</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">🛠 ТРЕБУЕТСЯ: ИНСТРУМЕНТ ПОДБОРА</div>
+    </div>
+
+    <div class="card">
+        <div class="difficulty-rhombus">
+            <span class="difficulty-value">14</span>
+        </div>
+        <div class="card-header">
+            <span class="category-label">Стратегия / C&B</span>
+            <h3 class="task-title">Пересмотр грейдов</h3>
+        </div>
+        <div class="card-body">
+            <p class="task-description">Генеральный директор хочет прозрачную систему оплаты. Нужно проанализировать 500+ позиций.</p>
+            <div class="results-box">
+                <div class="result-item">
+                    <span class="res-label">Успех:</span>
+                    <span class="res-win">+6 Репутации, +2 Бюджет</span>
+                </div>
+                <div class="result-item">
+                    <span class="res-label">Провал:</span>
+                    <span class="res-loss">-4 Репутации, -1 Бюджет</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">📊 ТРЕБУЕТСЯ: ИНСТРУМЕНТ СТРАТЕГИИ</div>
+    </div>
+
+    <div class="card back-business">
+        <div class="back-content">
+            <div class="stamp">СРОЧНО</div>
+            <div style="font-size: 2.5rem;">📁</div>
+            <h2>ЗАПРОСЫ БИЗНЕСА</h2>
+            <p style="font-size: 0.6rem; opacity: 0.7; letter-spacing: 1px;">HR: ВЫСШАЯ ЛИГА</p>
+        </div>
+    </div>
+
+</body>
+</html>
